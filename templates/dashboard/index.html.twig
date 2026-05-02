@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard - SENTECH GRH{% endblock %}
+
+{% block body %}
+<h2 class="mb-4"><i class="fas fa-tachometer-alt mr-2"></i>Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title">Total Employés</h6>
+                    <h2>{{ totalEmployes }}</h2>
+                </div>
+                <i class="fas fa-users fa-3x opacity-50"></i>
+            </div>
+            <div class="card-footer">
+                <a href="{{ path('employe_index') }}" class="text-white">Voir tous <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-success">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title">Départements</h6>
+                    <h2>{{ totalDepartements }}</h2>
+                </div>
+                <i class="fas fa-sitemap fa-3x opacity-50"></i>
+            </div>
+            <div class="card-footer">
+                <a href="{{ path('departement_index') }}" class="text-white">Voir tous <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-info">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title">Contrats actifs</h6>
+                    <h2>{{ totalContrats }}</h2>
+                </div>
+                <i class="fas fa-file-contract fa-3x opacity-50"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-warning">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title">Congés en attente</h6>
+                    <h2>{{ congesEnAttente }}</h2>
+                </div>
+                <i class="fas fa-calendar-times fa-3x opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

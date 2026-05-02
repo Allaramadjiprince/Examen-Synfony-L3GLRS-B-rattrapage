@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+{% block title %}Départements{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-sitemap mr-2"></i>Départements</h2>
+    <a href="{{ path('departement_create') }}" class="btn btn-primary">
+        <i class="fas fa-plus mr-1"></i>Nouveau Département
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-header bg-primary text-white">Liste des départements</div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="thead-light">
+                <tr><th>Code</th><th>Nom</th><th>Budget</th><th>Employés</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for dept in departements %}
+                <tr>
+                    <td><span class="badge badge-secondary">{{ dept.code }}</span></td>
+                    <td>{{ dept.nom }}</td>
+                    <td>{{ dept.budget|number_format(0, ',', ' ') }} FCFA</td>
+                    <td>{{ dept.employes|length }}</td>
+                    <td>
+                        <a href="{{ path('departement_edit', {id: dept.id}) }}" class="btn btn-sm btn-warning">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <form method="post" action="{{ path('departement_delete', {id: dept.id}) }}" style="display:inline"
+                              onsubmit="return confirm('Supprimer ce département ?')">
+                            <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center text-muted py-4">Aucun département.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends 'base.html.twig' %}
+{% block title %}Détails Employé{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-user mr-2"></i>{{ employe.prenom }} {{ employe.nom }}</h2>
+    <div>
+        <a href="{{ path('employe_edit', {id: employe.id}) }}" class="btn btn-warning mr-2">
+            <i class="fas fa-edit mr-1"></i>Modifier
+        </a>
+        <a href="{{ path('employe_index') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left mr-1"></i>Retour
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white"><i class="fas fa-id-card mr-2"></i>Informations personnelles</div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr><th>Matricule</th><td>{{ employe.matricule }}</td></tr>
+                    <tr><th>Nom</th><td>{{ employe.nom }}</td></tr>
+                    <tr><th>Prénom</th><td>{{ employe.prenom }}</td></tr>
+                    <tr><th>Email</th><td>{{ employe.email }}</td></tr>
+                    <tr><th>Date naissance</th><td>{{ employe.dateNaissance ? employe.dateNaissance|date('d/m/Y') : '-' }}</td></tr>
+                    <tr><th>Genre</th><td>{{ employe.genre == 'M' ? 'Masculin' : 'Féminin' }}</td></tr>
+                    <tr><th>Département</th><td>{{ employe.departement ? employe.departement.nom : '-' }}</td></tr>
+                    <tr><th>Poste</th><td>{{ employe.poste ? employe.poste.intitule : '-' }}</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white d-flex justify-content-between">
+                <span><i class="fas fa-file-contract mr-2"></i>Contrat actif</span>
+                <a href="{{ path('employe_ajouter_contrat', {id: employe.id}) }}" class="btn btn-sm btn-light">
+                    <i class="fas fa-plus"></i> Ajouter
+                </a>
+            </div>
+            <div class="card-body">
+                {% if contratActif %}
+                <table class="table table-borderless">
+                    <tr><th>Type</th>
+                        <td>
+                            {% if contratActif.typeContrat == 'CDI' %}
+                                <span class="badge badge-success">CDI</span>
+                            {% elseif contratActif.typeContrat == 'CDD' %}
+                                <span class="badge badge-warning">CDD</span>
+                            {% else %}
+                                <span class="badge badge-info">Stage</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr><th>Date début</th><td>{{ contratActif.dateDebut|date('d/m/Y') }}</td></tr>
+                    <tr><th>Date fin</th><td>{{ contratActif.dateFin ? contratActif.dateFin|date('d/m/Y') : 'Indéterminée' }}</td></tr>
+                    <tr><th>Salaire</th><td>{{ contratActif.salaireBase|number_format(0, ',', ' ') }} FCFA</td></tr>
+                    <tr><th>Période essai</th><td>{{ contratActif.periodeEssai ? 'Oui' : 'Non' }}</td></tr>
+                </table>
+                {% else %}
+                <div class="text-center text-muted py-4">
+                    <i class="fas fa-file-times fa-2x mb-2"></i>
+                    <p>Aucun contrat actif</p>
+                    <a href="{{ path('employe_ajouter_contrat', {id: employe.id}) }}" class="btn btn-success btn-sm">
+                        <i class="fas fa-plus mr-1"></i>Ajouter un contrat
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white d-flex justify-content-between">
+                <span><i class="fas fa-star mr-2"></i>Évaluations</span>
+                <a href="{{ path('employe_ajouter_evaluation', {id: employe.id}) }}" class="btn btn-sm btn-light">
+                    <i class="fas fa-plus"></i> Ajouter
+                </a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead class="thead-light">
+                        <tr><th>Période</th><th>Note</th><th>Date</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for eval in employe.evaluations %}
+                        <tr>
+                            <td>{{ eval.periode }}</td>
+                            <td><span class="badge badge-{{ eval.note >= 10 ? 'success' : 'danger' }}">{{ eval.note }}/20</span></td>
+                            <td>{{ eval.dateEvaluation|date('d/m/Y') }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="3" class="text-center text-muted">Aucune évaluation</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-warning d-flex justify-content-between">
+                <span><i class="fas fa-calendar-alt mr-2"></i>Congés</span>
+                <a href="{{ path('employe_ajouter_conge', {id: employe.id}) }}" class="btn btn-sm btn-light">
+                    <i class="fas fa-plus"></i> Ajouter
+                </a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead class="thead-light">
+                        <tr><th>Type</th><th>Début</th><th>Fin</th><th>Statut</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for conge in employe.conges %}
+                        <tr>
+                            <td>{{ conge.typeConge }}</td>
+                            <td>{{ conge.dateDebut|date('d/m/Y') }}</td>
+                            <td>{{ conge.dateFin|date('d/m/Y') }}</td>
+                            <td>
+                                {% if conge.statut == 'Approuvé' %}
+                                    <span class="badge badge-success">Approuvé</span>
+                                {% elseif conge.statut == 'En attente' %}
+                                    <span class="badge badge-warning">En attente</span>
+                                {% else %}
+                                    <span class="badge badge-danger">Refusé</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4" class="text-center text-muted">Aucun congé</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
